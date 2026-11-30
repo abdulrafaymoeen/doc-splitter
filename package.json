@@ -1,0 +1,19 @@
+{
+  "name": "console-document-splitter",
+  "version": "1.0.0",
+  "description": "Split DOCX and TXT documents into sections in your browser.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "author": "AbdulRafay Moeen",
+  "license": "SEE LICENSE IN LICENSE",
+  "dependencies": {
+    "jszip": "3.10.2",
+    "mammoth": "1.13.0"
+  }
+}

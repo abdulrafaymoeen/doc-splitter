@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Console Document Splitter</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="container">
+        <div class="header">
+            <h1><small>Console</small> Document Splitter</h1>
+            <p>Split a document into text files by its table of contents or headings.</p>
+        </div>
+
+        <div class="main-content">
+            <div class="upload-section">
+                <h2 class="section-title">Choose a document</h2>
+
+                <button type="button" class="upload-area" id="uploadArea">
+                    <span class="upload-text">Choose or drop a file</span>
+                    <span class="upload-hint">DOCX or TXT. Files stay in your browser.</span>
+                </button>
+
+                <input type="file" id="fileInput" class="file-input" accept=".docx,.txt">
+
+                <div style="margin-bottom: 20px;">
+                    <label class="section-label" for="sectionInput">Add a heading manually</label>
+                    <input type="text" id="sectionInput" class="section-input"
+                        placeholder="Enter the heading as written">
+                    <button id="addSectionBtn" class="btn">Add Section</button>
+                </div>
+
+                <div class="sections-list" id="sectionsList">
+                    <div style="color: #666; text-align: center; padding: 20px;">
+                        Upload a document to automatically detect section headings.
+                    </div>
+                </div>
+
+                <button id="processBtn" class="btn" disabled>Split Document</button>
+            </div>
+
+            <div class="output-section">
+                <h2 class="section-title">Split files</h2>
+
+                <div id="output" aria-live="polite">
+                    <div style="color: #666; text-align: center; padding: 40px;">
+                        Upload a document and add section headers to see the split files here.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Include mammoth.js for DOCX parsing -->
+    <script src="/vendor/mammoth.js"></script>
+    <!-- Include JSZip for creating ZIP files -->
+    <script src="/vendor/jszip.js"></script>
+    <!-- Main application script (ES6 module) -->
+    <script type="module" src="split.js"></script>
+    
+</body>
+
+</html>
